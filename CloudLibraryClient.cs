@@ -65,7 +65,25 @@ namespace Opc.Ua.Data.Processor
 
             Console.WriteLine("Successfully uploaded nodeset " + namespaceUri + " to Cloud Library");
 
-            return FindNodesetIdentifier(namespaceUri);
+            identifier = FindNodesetIdentifier(namespaceUri);
+            if (identifier != null)
+            {
+                ApproveNodeset(identifier, title);
+            }
+
+            return identifier;
+        }
+
+        private void ApproveNodeset(string identifier, string name)
+        {
+            HttpResponseMessage response = _webClient.Send(new HttpRequestMessage(HttpMethod.Put, "approval/" + Uri.EscapeDataString(identifier) + "?name=" + Uri.EscapeDataString(name)));
+            if (!response.IsSuccessStatusCode)
+            {
+                Console.WriteLine("Error approving nodeset " + name + " (identifier " + identifier + ") in Cloud Library: " + response.StatusCode.ToString() + " " + response.Content.ReadAsStringAsync().GetAwaiter().GetResult());
+                return;
+            }
+
+            Console.WriteLine(DateTime.UtcNow.ToString("o") + " Successfully approved nodeset " + name + " (identifier " + identifier + ") in Cloud Library");
         }
 
         // creates (or reuses) a value set for the nodeset, writes the values into it and publishes it as a DPP
