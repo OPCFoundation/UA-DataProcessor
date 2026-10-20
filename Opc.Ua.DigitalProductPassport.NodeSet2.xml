@@ -1,51 +1,27 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!--
- * Copyright (c) 2005-2024 The OPC Foundation, Inc. All rights reserved.
- *
- * OPC Foundation MIT License 1.00
- *
- * Permission is hereby granted, free of charge, to any person
- * obtaining a copy of this software and associated documentation
- * files (the "Software"), to deal in the Software without
- * restriction, including without limitation the rights to use,
- * copy, modify, merge, publish, distribute, sublicense, and/or sell
- * copies of the Software, and to permit persons to whom the
- * Software is furnished to do so, subject to the following
- * conditions:
- *
- * The above copyright notice and this permission notice shall be
- * included in all copies or substantial portions of the Software.
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
- * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
- * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
- * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
- * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
- * OTHER DEALINGS IN THE SOFTWARE.
- *
- * The complete license agreement can be found here:
- * http://opcfoundation.org/License/MIT/1.00/
+SPDX-FileCopyrightText: Copyright (c) 2026, OPC Federation AISBL
+SPDX-License-Identifier: MIT
 -->
 
-<UANodeSet xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://opcfoundation.org/UA/2011/03/UANodeSet.xsd">
+<UANodeSet xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://opcfoundation.org/UA/2011/03/UANodeSet.xsd">
   <NamespaceUris>
     <Uri>http://opcfoundation.org/UA/DigitalProductPassport/</Uri>
   </NamespaceUris>
   <Models>
-    <Model ModelUri="http://opcfoundation.org/UA/DigitalProductPassport/" XmlSchemaUri="http://opcfoundation.org/UA/DigitalProductPassport/Types.xsd" Version="1.0.0" PublicationDate="2026-07-06T00:00:00Z" ModelVersion="1.0.0">
+    <Model ModelUri="http://opcfoundation.org/UA/DigitalProductPassport/" XmlSchemaUri="http://opcfoundation.org/UA/DigitalProductPassport/Types.xsd" Version="1.0.0" PublicationDate="2026-11-01T00:00:00Z" ModelVersion="1.0.0">
       <RequiredModel ModelUri="http://opcfoundation.org/UA/" Version="1.05.07" PublicationDate="2026-05-01T00:00:00Z" />
     </Model>
   </Models>
   <Aliases />
   <UADataType NodeId="ns=1;i=124" BrowseName="1:GranularityEnumeration">
-    <DisplayName>GranularityEnumeration</DisplayName>
+    <DisplayName />
     <Category>DPP Base</Category>
-    <Documentation>https://reference.opcfoundation.org/DigitalProductPassport/v100/docs/7.1</Documentation>
+    <Documentation>https://reference.opcfoundation.org/specs/OPC-30450-1/7.1</Documentation>
     <References>
       <Reference ReferenceType="i=45" IsForward="false">i=29</Reference>
     </References>
-    <Definition Name="1:GranularityEnumeration">
+    <Definition Name="GranularityEnumeration">
       <Field Name="Model" Value="0">
         <Description>The DPP applies to all products with a specified model number.</Description>
       </Field>
@@ -58,13 +34,13 @@
     </Definition>
   </UADataType>
   <UAVariable NodeId="ns=1;i=125" BrowseName="EnumStrings" ParentNodeId="ns=1;i=124" DataType="i=21" ValueRank="1" ArrayDimensions="0">
-    <DisplayName>EnumStrings</DisplayName>
+    <DisplayName />
     <References>
       <Reference ReferenceType="i=40">i=68</Reference>
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=124</Reference>
     </References>
     <Value>
-      <uax:ListOfLocalizedText>
+      <uax:ListOfLocalizedText xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">
         <uax:LocalizedText>
           <uax:Text>Model</uax:Text>
         </uax:LocalizedText>
@@ -80,10 +56,9 @@
   <UAObjectType NodeId="ns=1;i=10" BrowseName="1:DataElementType" IsAbstract="true">
     <Description>Abstract base type for all data elements in a Digital Product Passport</Description>
     <Category>DPP Base</Category>
-    <Documentation>https://reference.opcfoundation.org/DigitalProductPassport/v100/docs/6.2</Documentation>
+    <Documentation>https://reference.opcfoundation.org/specs/OPC-30450-1/6.2</Documentation>
     <References>
       <Reference ReferenceType="i=46">ns=1;i=11</Reference>
-      <Reference ReferenceType="i=46">ns=1;i=123</Reference>
       <Reference ReferenceType="i=45" IsForward="false">i=58</Reference>
     </References>
   </UAObjectType>
@@ -96,7 +71,7 @@
     </References>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=123" BrowseName="1:ElementId" ParentNodeId="ns=1;i=10" DataType="i=12">
-    <DisplayName>ElementId</DisplayName>
+    <DisplayName />
     <References>
       <Reference ReferenceType="i=37">i=78</Reference>
       <Reference ReferenceType="i=40">i=68</Reference>
@@ -106,7 +81,7 @@
   <UAObjectType NodeId="ns=1;i=12" BrowseName="1:SingleValuedDataElementType">
     <Description>Represents a single data point with one value</Description>
     <Category>DPP Base</Category>
-    <Documentation>https://reference.opcfoundation.org/DigitalProductPassport/v100/docs/6.4</Documentation>
+    <Documentation>https://reference.opcfoundation.org/specs/OPC-30450-1/6.4</Documentation>
     <References>
       <Reference ReferenceType="i=46">ns=1;i=13</Reference>
       <Reference ReferenceType="i=45" IsForward="false">ns=1;i=10</Reference>
@@ -123,7 +98,7 @@
   <UAObjectType NodeId="ns=1;i=15" BrowseName="1:MultiValuedDataElementType">
     <Description>A list which contains similar objects of the same data type</Description>
     <Category>DPP Base</Category>
-    <Documentation>https://reference.opcfoundation.org/DigitalProductPassport/v100/docs/6.5</Documentation>
+    <Documentation>https://reference.opcfoundation.org/specs/OPC-30450-1/6.5</Documentation>
     <References>
       <Reference ReferenceType="i=47">ns=1;i=17</Reference>
       <Reference ReferenceType="i=45" IsForward="false">ns=1;i=10</Reference>
@@ -132,24 +107,15 @@
   <UAObject NodeId="ns=1;i=17" BrowseName="1:&lt;DataElement&gt;" SymbolicName="DataElement_Placeholder" ParentNodeId="ns=1;i=15">
     <Description>Placeholder for data elements of the same type within the multi valued data element</Description>
     <References>
-      <Reference ReferenceType="i=46">ns=1;i=127</Reference>
       <Reference ReferenceType="i=37">i=11508</Reference>
       <Reference ReferenceType="i=40">ns=1;i=10</Reference>
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=15</Reference>
     </References>
   </UAObject>
-  <UAVariable NodeId="ns=1;i=127" BrowseName="1:ElementId" ParentNodeId="ns=1;i=17" DataType="i=12">
-    <DisplayName>ElementId</DisplayName>
-    <References>
-      <Reference ReferenceType="i=37">i=78</Reference>
-      <Reference ReferenceType="i=40">i=68</Reference>
-      <Reference ReferenceType="i=46" IsForward="false">ns=1;i=17</Reference>
-    </References>
-  </UAVariable>
   <UAObjectType NodeId="ns=1;i=19" BrowseName="1:DataElementCollectionType">
     <Description>A collection of DataElements included in the digital product passport entity</Description>
     <Category>DPP Base</Category>
-    <Documentation>https://reference.opcfoundation.org/DigitalProductPassport/v100/docs/6.6</Documentation>
+    <Documentation>https://reference.opcfoundation.org/specs/OPC-30450-1/6.6</Documentation>
     <References>
       <Reference ReferenceType="i=47">ns=1;i=20</Reference>
       <Reference ReferenceType="i=45" IsForward="false">ns=1;i=10</Reference>
@@ -158,24 +124,15 @@
   <UAObject NodeId="ns=1;i=20" BrowseName="1:&lt;DataElement&gt;" SymbolicName="DataElement_Placeholder" ParentNodeId="ns=1;i=19">
     <Description>Placeholder for data elements within the collection (at least one required)</Description>
     <References>
-      <Reference ReferenceType="i=46">ns=1;i=128</Reference>
       <Reference ReferenceType="i=37">i=11510</Reference>
       <Reference ReferenceType="i=40">ns=1;i=10</Reference>
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=19</Reference>
     </References>
   </UAObject>
-  <UAVariable NodeId="ns=1;i=128" BrowseName="1:ElementId" ParentNodeId="ns=1;i=20" DataType="i=12">
-    <DisplayName>ElementId</DisplayName>
-    <References>
-      <Reference ReferenceType="i=37">i=78</Reference>
-      <Reference ReferenceType="i=40">i=68</Reference>
-      <Reference ReferenceType="i=46" IsForward="false">ns=1;i=20</Reference>
-    </References>
-  </UAVariable>
   <UAObjectType NodeId="ns=1;i=22" BrowseName="1:RelatedResourceType">
     <Description>Semantic representation of any instance of a document or certificate that might be required to be included into a digital product passport instance</Description>
     <Category>DPP Base</Category>
-    <Documentation>https://reference.opcfoundation.org/DigitalProductPassport/v100/docs/6.7</Documentation>
+    <Documentation>https://reference.opcfoundation.org/specs/OPC-30450-1/6.7</Documentation>
     <References>
       <Reference ReferenceType="i=46">ns=1;i=23</Reference>
       <Reference ReferenceType="i=46">ns=1;i=24</Reference>
@@ -219,7 +176,7 @@
   <UAObjectType NodeId="ns=1;i=27" BrowseName="1:MultiLanguageDataElementType">
     <Description>Represents a language dependent data point whose value varies with respect to the language associated with it</Description>
     <Category>DPP Base</Category>
-    <Documentation>https://reference.opcfoundation.org/DigitalProductPassport/v100/docs/6.8</Documentation>
+    <Documentation>https://reference.opcfoundation.org/specs/OPC-30450-1/6.8</Documentation>
     <References>
       <Reference ReferenceType="i=46">ns=1;i=28</Reference>
       <Reference ReferenceType="i=45" IsForward="false">ns=1;i=10</Reference>
@@ -236,7 +193,7 @@
   <UAObjectType NodeId="ns=1;i=29" BrowseName="1:DigitalProductPassportType">
     <Description>Digital record of product characteristics throughout its life cycle</Description>
     <Category>DPP Base</Category>
-    <Documentation>https://reference.opcfoundation.org/DigitalProductPassport/v100/docs/6.9</Documentation>
+    <Documentation>https://reference.opcfoundation.org/specs/OPC-30450-1/6.9</Documentation>
     <References>
       <Reference ReferenceType="i=46">ns=1;i=30</Reference>
       <Reference ReferenceType="i=46">ns=1;i=31</Reference>
@@ -254,20 +211,11 @@
   <UAObject NodeId="ns=1;i=39" BrowseName="1:&lt;DataElement&gt;" SymbolicName="DataElement_Placeholder" ParentNodeId="ns=1;i=29">
     <Description>Placeholder for data elements of the DPP</Description>
     <References>
-      <Reference ReferenceType="i=46">ns=1;i=129</Reference>
       <Reference ReferenceType="i=37">i=11508</Reference>
       <Reference ReferenceType="i=40">ns=1;i=10</Reference>
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=29</Reference>
     </References>
   </UAObject>
-  <UAVariable NodeId="ns=1;i=129" BrowseName="1:ElementId" ParentNodeId="ns=1;i=39" DataType="i=12">
-    <DisplayName>ElementId</DisplayName>
-    <References>
-      <Reference ReferenceType="i=37">i=78</Reference>
-      <Reference ReferenceType="i=40">i=68</Reference>
-      <Reference ReferenceType="i=46" IsForward="false">ns=1;i=39</Reference>
-    </References>
-  </UAVariable>
   <UAVariable NodeId="ns=1;i=30" BrowseName="1:DigitalProductPassportId" ParentNodeId="ns=1;i=29" DataType="i=12">
     <Description>Unique identifier of an instance of the digital product passport</Description>
     <References>
@@ -342,13 +290,13 @@
   </UAVariable>
   <UAObjectType NodeId="ns=1;i=120" BrowseName="1:VerifiableCredentialType" IsAbstract="true">
     <Category>DPP Base</Category>
-    <Documentation>https://reference.opcfoundation.org/DigitalProductPassport/v100/docs/6.3</Documentation>
+    <Documentation>https://reference.opcfoundation.org/specs/OPC-30450-1/6.3</Documentation>
     <References>
       <Reference ReferenceType="i=45" IsForward="false">i=58</Reference>
     </References>
   </UAObjectType>
   <UAVariable NodeId="ns=1;i=121" BrowseName="1:Format" ParentNodeId="ns=1;i=120" DataType="i=12">
-    <DisplayName>Format</DisplayName>
+    <DisplayName />
     <References>
       <Reference ReferenceType="i=37">i=78</Reference>
       <Reference ReferenceType="i=40">i=68</Reference>
@@ -356,7 +304,7 @@
     </References>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=122" BrowseName="1:Signature" ParentNodeId="ns=1;i=120" DataType="i=15">
-    <DisplayName>Signature</DisplayName>
+    <DisplayName />
     <References>
       <Reference ReferenceType="i=37">i=78</Reference>
       <Reference ReferenceType="i=40">i=68</Reference>
@@ -378,7 +326,7 @@
       <Reference ReferenceType="i=47" IsForward="false">i=93</Reference>
     </References>
     <Value>
-      <uax:ByteString>PG9wYzpUeXBlRGljdGlvbmFyeQ0KICB4bWxuczpvcGM9Imh0dHA6Ly9vcGNmb3VuZGF0aW9uLm9yZy9CaW5hcnlTY2hlbWEvIg0KICB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIg0KICB4bWxuczp1YT0iaHR0cDovL29wY2ZvdW5kYXRpb24ub3JnL1VBLyINCiAgeG1sbnM6dG5zPSJodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvVUEvRGlnaXRhbFByb2R1Y3RQYXNzcG9ydC8iDQogIERlZmF1bHRCeXRlT3JkZXI9IkxpdHRsZUVuZGlhbiINCiAgVGFyZ2V0TmFtZXNwYWNlPSJodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvVUEvRGlnaXRhbFByb2R1Y3RQYXNzcG9ydC8iDQo+DQogIDxvcGM6SW1wb3J0IE5hbWVzcGFjZT0iaHR0cDovL29wY2ZvdW5kYXRpb24ub3JnL1VBLyIgTG9jYXRpb249Ik9wYy5VYS5CaW5hcnlTY2hlbWEuYnNkIi8+DQoNCiAgPG9wYzpFbnVtZXJhdGVkVHlwZSBOYW1lPSJHcmFudWxhcml0eUVudW1lcmF0aW9uIiBMZW5ndGhJbkJpdHM9IjMyIj4NCiAgICA8b3BjOkRvY3VtZW50YXRpb24+TGV2ZWwgb2YgZ3JhbnVsYXJpdHkgb2YgdGhlIHVuaXF1ZVByb2R1Y3RJZGVudGlmaWVyPC9vcGM6RG9jdW1lbnRhdGlvbj4NCiAgICA8b3BjOkVudW1lcmF0ZWRWYWx1ZSBOYW1lPSJNb2RlbCIgVmFsdWU9IjAiIC8+DQogICAgPG9wYzpFbnVtZXJhdGVkVmFsdWUgTmFtZT0iQmF0Y2giIFZhbHVlPSIxIiAvPg0KICAgIDxvcGM6RW51bWVyYXRlZFZhbHVlIE5hbWU9Ikl0ZW0iIFZhbHVlPSIyIiAvPg0KICA8L29wYzpFbnVtZXJhdGVkVHlwZT4NCg0KICA8b3BjOlN0cnVjdHVyZWRUeXBlIE5hbWU9IkRhdGFFbGVtZW50RGF0YVR5cGUiIEJhc2VUeXBlPSJ1YTpFeHRlbnNpb25PYmplY3QiPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iRWxlbWVudElkIiBUeXBlTmFtZT0ib3BjOlN0cmluZyIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IkRpY3Rpb25hcnlSZWZlcmVuY2UiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiAvPg0KICA8L29wYzpTdHJ1Y3R1cmVkVHlwZT4NCg0KICA8b3BjOlN0cnVjdHVyZWRUeXBlIE5hbWU9IlJlbGF0ZWRSZXNvdXJjZURhdGFUeXBlIiBCYXNlVHlwZT0idG5zOkRhdGFFbGVtZW50RGF0YVR5cGUiPg0KICAgIDxvcGM6RG9jdW1lbnRhdGlvbj5TdHJ1Y3R1cmUgcmVwcmVzZW50aW5nIGEgZG9jdW1lbnQgb3IgY2VydGlmaWNhdGUgcmVmZXJlbmNlPC9vcGM6RG9jdW1lbnRhdGlvbj4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IkVsZW1lbnRJZCIgVHlwZU5hbWU9Im9wYzpTdHJpbmciIFNvdXJjZVR5cGU9InRuczpEYXRhRWxlbWVudERhdGFUeXBlIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iRGljdGlvbmFyeVJlZmVyZW5jZSIgVHlwZU5hbWU9Im9wYzpTdHJpbmciIFNvdXJjZVR5cGU9InRuczpEYXRhRWxlbWVudERhdGFUeXBlIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iQ29udGVudFR5cGUiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iVXJsIiBUeXBlTmFtZT0ib3BjOlN0cmluZyIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IlJlc291cmNlVGl0bGUiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iTGFuZ3VhZ2UiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiAvPg0KICA8L29wYzpTdHJ1Y3R1cmVkVHlwZT4NCg0KICA8b3BjOlN0cnVjdHVyZWRUeXBlIE5hbWU9IlNpbmdsZVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIEJhc2VUeXBlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgPG9wYzpEb2N1bWVudGF0aW9uPlN0cnVjdHVyZSByZXByZXNlbnRpbmcgYSBzaW5nbGUgZGF0YSBwb2ludCB3aXRoIG9uZSB2YWx1ZTwvb3BjOkRvY3VtZW50YXRpb24+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJFbGVtZW50SWQiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiBTb3VyY2VUeXBlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IkRpY3Rpb25hcnlSZWZlcmVuY2UiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiBTb3VyY2VUeXBlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IlZhbHVlIiBUeXBlTmFtZT0ib3BjOlN0cmluZyIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IlZhbHVlRGF0YVR5cGUiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiAvPg0KICA8L29wYzpTdHJ1Y3R1cmVkVHlwZT4NCg0KICA8b3BjOlN0cnVjdHVyZWRUeXBlIE5hbWU9Ik11bHRpTGFuZ3VhZ2VEYXRhRWxlbWVudERhdGFUeXBlIiBCYXNlVHlwZT0idG5zOkRhdGFFbGVtZW50RGF0YVR5cGUiPg0KICAgIDxvcGM6RG9jdW1lbnRhdGlvbj5TdHJ1Y3R1cmUgcmVwcmVzZW50aW5nIGEgbGFuZ3VhZ2UgZGVwZW5kZW50IGRhdGEgcG9pbnQ8L29wYzpEb2N1bWVudGF0aW9uPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iRWxlbWVudElkIiBUeXBlTmFtZT0ib3BjOlN0cmluZyIgU291cmNlVHlwZT0idG5zOkRhdGFFbGVtZW50RGF0YVR5cGUiIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJEaWN0aW9uYXJ5UmVmZXJlbmNlIiBUeXBlTmFtZT0ib3BjOlN0cmluZyIgU291cmNlVHlwZT0idG5zOkRhdGFFbGVtZW50RGF0YVR5cGUiIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJOb09mVmFsdWVzIiBUeXBlTmFtZT0ib3BjOkludDMyIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iVmFsdWVzIiBUeXBlTmFtZT0idWE6TG9jYWxpemVkVGV4dCIgTGVuZ3RoRmllbGQ9Ik5vT2ZWYWx1ZXMiIC8+DQogIDwvb3BjOlN0cnVjdHVyZWRUeXBlPg0KDQogIDxvcGM6U3RydWN0dXJlZFR5cGUgTmFtZT0iTXVsdGlWYWx1ZWREYXRhRWxlbWVudERhdGFUeXBlIiBCYXNlVHlwZT0idG5zOkRhdGFFbGVtZW50RGF0YVR5cGUiPg0KICAgIDxvcGM6RG9jdW1lbnRhdGlvbj5TdHJ1Y3R1cmUgcmVwcmVzZW50aW5nIGEgbGlzdCBvZiBkYXRhIGVsZW1lbnRzIG9mIHRoZSBzYW1lIHR5cGU8L29wYzpEb2N1bWVudGF0aW9uPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iRWxlbWVudElkIiBUeXBlTmFtZT0ib3BjOlN0cmluZyIgU291cmNlVHlwZT0idG5zOkRhdGFFbGVtZW50RGF0YVR5cGUiIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJEaWN0aW9uYXJ5UmVmZXJlbmNlIiBUeXBlTmFtZT0ib3BjOlN0cmluZyIgU291cmNlVHlwZT0idG5zOkRhdGFFbGVtZW50RGF0YVR5cGUiIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJWYWx1ZURhdGFUeXBlIiBUeXBlTmFtZT0ib3BjOlN0cmluZyIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9Ik5vT2ZFbGVtZW50cyIgVHlwZU5hbWU9Im9wYzpJbnQzMiIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IkVsZW1lbnRzIiBUeXBlTmFtZT0idG5zOlNpbmdsZVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIExlbmd0aEZpZWxkPSJOb09mRWxlbWVudHMiIC8+DQogIDwvb3BjOlN0cnVjdHVyZWRUeXBlPg0KDQogIDxvcGM6U3RydWN0dXJlZFR5cGUgTmFtZT0iRGF0YUVsZW1lbnRDb2xsZWN0aW9uRGF0YVR5cGUiIEJhc2VUeXBlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgPG9wYzpEb2N1bWVudGF0aW9uPlN0cnVjdHVyZSByZXByZXNlbnRpbmcgYSBjb2xsZWN0aW9uIG9mIERhdGFFbGVtZW50cyAoc3VwcG9ydHMgbmVzdGluZyk8L29wYzpEb2N1bWVudGF0aW9uPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iRWxlbWVudElkIiBUeXBlTmFtZT0ib3BjOlN0cmluZyIgU291cmNlVHlwZT0idG5zOkRhdGFFbGVtZW50RGF0YVR5cGUiIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJEaWN0aW9uYXJ5UmVmZXJlbmNlIiBUeXBlTmFtZT0ib3BjOlN0cmluZyIgU291cmNlVHlwZT0idG5zOkRhdGFFbGVtZW50RGF0YVR5cGUiIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJOb09mRWxlbWVudHMiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJFbGVtZW50cyIgVHlwZU5hbWU9InVhOkV4dGVuc2lvbk9iamVjdCIgTGVuZ3RoRmllbGQ9Ik5vT2ZFbGVtZW50cyIgLz4NCiAgPC9vcGM6U3RydWN0dXJlZFR5cGU+DQoNCiAgPG9wYzpTdHJ1Y3R1cmVkVHlwZSBOYW1lPSJEaWdpdGFsUHJvZHVjdFBhc3Nwb3J0RGF0YVR5cGUiIEJhc2VUeXBlPSJ1YTpFeHRlbnNpb25PYmplY3QiPg0KICAgIDxvcGM6RG9jdW1lbnRhdGlvbj5Db21wbGV0ZSBEaWdpdGFsIFByb2R1Y3QgUGFzc3BvcnQgc3RydWN0dXJlIGZvciByZWFkL3dyaXRlIGFzIGEgdW5pdDwvb3BjOkRvY3VtZW50YXRpb24+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJEaWdpdGFsUHJvZHVjdFBhc3Nwb3J0SWQiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iVW5pcXVlUHJvZHVjdElkZW50aWZpZXIiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iR3JhbnVsYXJpdHkiIFR5cGVOYW1lPSJ0bnM6R3JhbnVsYXJpdHlFbnVtZXJhdGlvbiIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IkRwcFNjaGVtYVZlcnNpb24iIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iRHBwU3RhdHVzIiBUeXBlTmFtZT0ib3BjOlN0cmluZyIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9Ikxhc3RVcGRhdGVkIiBUeXBlTmFtZT0ib3BjOkRhdGVUaW1lIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iRWNvbm9taWNPcGVyYXRvcklkIiBUeXBlTmFtZT0ib3BjOlN0cmluZyIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IkZhY2lsaXR5SWQiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iTm9PZkNvbnRlbnRTcGVjaWZpY2F0aW9uSWRzIiBUeXBlTmFtZT0ib3BjOkludDMyIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iQ29udGVudFNwZWNpZmljYXRpb25JZHMiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiBMZW5ndGhGaWVsZD0iTm9PZkNvbnRlbnRTcGVjaWZpY2F0aW9uSWRzIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iTm9PZkVsZW1lbnRzIiBUeXBlTmFtZT0ib3BjOkludDMyIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iRWxlbWVudHMiIFR5cGVOYW1lPSJ1YTpFeHRlbnNpb25PYmplY3QiIExlbmd0aEZpZWxkPSJOb09mRWxlbWVudHMiIC8+DQogIDwvb3BjOlN0cnVjdHVyZWRUeXBlPg0KDQo8L29wYzpUeXBlRGljdGlvbmFyeT4=</uax:ByteString>
+      <uax:ByteString xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">PG9wYzpUeXBlRGljdGlvbmFyeQ0KICB4bWxuczpvcGM9Imh0dHA6Ly9vcGNmb3VuZGF0aW9uLm9yZy9CaW5hcnlTY2hlbWEvIg0KICB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIg0KICB4bWxuczp1YT0iaHR0cDovL29wY2ZvdW5kYXRpb24ub3JnL1VBLyINCiAgeG1sbnM6dG5zPSJodHRwOi8vY2VuLmV1L1VBL0RpZ2l0YWxQcm9kdWN0UGFzc3BvcnQvIg0KICBEZWZhdWx0Qnl0ZU9yZGVyPSJMaXR0bGVFbmRpYW4iDQogIFRhcmdldE5hbWVzcGFjZT0iaHR0cDovL2Nlbi5ldS9VQS9EaWdpdGFsUHJvZHVjdFBhc3Nwb3J0LyINCj4NCiAgPG9wYzpJbXBvcnQgTmFtZXNwYWNlPSJodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvVUEvIiBMb2NhdGlvbj0iT3BjLlVhLkJpbmFyeVNjaGVtYS5ic2QiLz4NCg0KICA8b3BjOkVudW1lcmF0ZWRUeXBlIE5hbWU9IkdyYW51bGFyaXR5RW51bWVyYXRpb24iIExlbmd0aEluQml0cz0iMzIiPg0KICAgIDxvcGM6RG9jdW1lbnRhdGlvbj5MZXZlbCBvZiBncmFudWxhcml0eSBvZiB0aGUgdW5pcXVlUHJvZHVjdElkZW50aWZpZXI8L29wYzpEb2N1bWVudGF0aW9uPg0KICAgIDxvcGM6RW51bWVyYXRlZFZhbHVlIE5hbWU9Ik1vZGVsIiBWYWx1ZT0iMCIgLz4NCiAgICA8b3BjOkVudW1lcmF0ZWRWYWx1ZSBOYW1lPSJCYXRjaCIgVmFsdWU9IjEiIC8+DQogICAgPG9wYzpFbnVtZXJhdGVkVmFsdWUgTmFtZT0iSXRlbSIgVmFsdWU9IjIiIC8+DQogIDwvb3BjOkVudW1lcmF0ZWRUeXBlPg0KDQogIDxvcGM6U3RydWN0dXJlZFR5cGUgTmFtZT0iRGF0YUVsZW1lbnREYXRhVHlwZSIgQmFzZVR5cGU9InVhOkV4dGVuc2lvbk9iamVjdCI+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJFbGVtZW50SWQiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iRGljdGlvbmFyeVJlZmVyZW5jZSIgVHlwZU5hbWU9Im9wYzpTdHJpbmciIC8+DQogIDwvb3BjOlN0cnVjdHVyZWRUeXBlPg0KDQogIDxvcGM6U3RydWN0dXJlZFR5cGUgTmFtZT0iUmVsYXRlZFJlc291cmNlRGF0YVR5cGUiIEJhc2VUeXBlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgPG9wYzpEb2N1bWVudGF0aW9uPlN0cnVjdHVyZSByZXByZXNlbnRpbmcgYSBkb2N1bWVudCBvciBjZXJ0aWZpY2F0ZSByZWZlcmVuY2U8L29wYzpEb2N1bWVudGF0aW9uPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iRWxlbWVudElkIiBUeXBlTmFtZT0ib3BjOlN0cmluZyIgU291cmNlVHlwZT0idG5zOkRhdGFFbGVtZW50RGF0YVR5cGUiIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJEaWN0aW9uYXJ5UmVmZXJlbmNlIiBUeXBlTmFtZT0ib3BjOlN0cmluZyIgU291cmNlVHlwZT0idG5zOkRhdGFFbGVtZW50RGF0YVR5cGUiIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJDb250ZW50VHlwZSIgVHlwZU5hbWU9Im9wYzpTdHJpbmciIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJVcmwiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iUmVzb3VyY2VUaXRsZSIgVHlwZU5hbWU9Im9wYzpTdHJpbmciIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJMYW5ndWFnZSIgVHlwZU5hbWU9Im9wYzpTdHJpbmciIC8+DQogIDwvb3BjOlN0cnVjdHVyZWRUeXBlPg0KDQogIDxvcGM6U3RydWN0dXJlZFR5cGUgTmFtZT0iU2luZ2xlVmFsdWVkRGF0YUVsZW1lbnREYXRhVHlwZSIgQmFzZVR5cGU9InRuczpEYXRhRWxlbWVudERhdGFUeXBlIj4NCiAgICA8b3BjOkRvY3VtZW50YXRpb24+U3RydWN0dXJlIHJlcHJlc2VudGluZyBhIHNpbmdsZSBkYXRhIHBvaW50IHdpdGggb25lIHZhbHVlPC9vcGM6RG9jdW1lbnRhdGlvbj4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IkVsZW1lbnRJZCIgVHlwZU5hbWU9Im9wYzpTdHJpbmciIFNvdXJjZVR5cGU9InRuczpEYXRhRWxlbWVudERhdGFUeXBlIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iRGljdGlvbmFyeVJlZmVyZW5jZSIgVHlwZU5hbWU9Im9wYzpTdHJpbmciIFNvdXJjZVR5cGU9InRuczpEYXRhRWxlbWVudERhdGFUeXBlIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iVmFsdWUiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iVmFsdWVEYXRhVHlwZSIgVHlwZU5hbWU9Im9wYzpTdHJpbmciIC8+DQogIDwvb3BjOlN0cnVjdHVyZWRUeXBlPg0KDQogIDxvcGM6U3RydWN0dXJlZFR5cGUgTmFtZT0iTXVsdGlMYW5ndWFnZURhdGFFbGVtZW50RGF0YVR5cGUiIEJhc2VUeXBlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgPG9wYzpEb2N1bWVudGF0aW9uPlN0cnVjdHVyZSByZXByZXNlbnRpbmcgYSBsYW5ndWFnZSBkZXBlbmRlbnQgZGF0YSBwb2ludDwvb3BjOkRvY3VtZW50YXRpb24+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJFbGVtZW50SWQiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiBTb3VyY2VUeXBlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IkRpY3Rpb25hcnlSZWZlcmVuY2UiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiBTb3VyY2VUeXBlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9Ik5vT2ZWYWx1ZXMiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJWYWx1ZXMiIFR5cGVOYW1lPSJ1YTpMb2NhbGl6ZWRUZXh0IiBMZW5ndGhGaWVsZD0iTm9PZlZhbHVlcyIgLz4NCiAgPC9vcGM6U3RydWN0dXJlZFR5cGU+DQoNCiAgPG9wYzpTdHJ1Y3R1cmVkVHlwZSBOYW1lPSJNdWx0aVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIEJhc2VUeXBlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgPG9wYzpEb2N1bWVudGF0aW9uPlN0cnVjdHVyZSByZXByZXNlbnRpbmcgYSBsaXN0IG9mIGRhdGEgZWxlbWVudHMgb2YgdGhlIHNhbWUgdHlwZTwvb3BjOkRvY3VtZW50YXRpb24+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJFbGVtZW50SWQiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiBTb3VyY2VUeXBlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IkRpY3Rpb25hcnlSZWZlcmVuY2UiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiBTb3VyY2VUeXBlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IlZhbHVlRGF0YVR5cGUiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iTm9PZkVsZW1lbnRzIiBUeXBlTmFtZT0ib3BjOkludDMyIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iRWxlbWVudHMiIFR5cGVOYW1lPSJ0bnM6U2luZ2xlVmFsdWVkRGF0YUVsZW1lbnREYXRhVHlwZSIgTGVuZ3RoRmllbGQ9Ik5vT2ZFbGVtZW50cyIgLz4NCiAgPC9vcGM6U3RydWN0dXJlZFR5cGU+DQoNCiAgPG9wYzpTdHJ1Y3R1cmVkVHlwZSBOYW1lPSJEYXRhRWxlbWVudENvbGxlY3Rpb25EYXRhVHlwZSIgQmFzZVR5cGU9InRuczpEYXRhRWxlbWVudERhdGFUeXBlIj4NCiAgICA8b3BjOkRvY3VtZW50YXRpb24+U3RydWN0dXJlIHJlcHJlc2VudGluZyBhIGNvbGxlY3Rpb24gb2YgRGF0YUVsZW1lbnRzIChzdXBwb3J0cyBuZXN0aW5nKTwvb3BjOkRvY3VtZW50YXRpb24+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJFbGVtZW50SWQiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiBTb3VyY2VUeXBlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IkRpY3Rpb25hcnlSZWZlcmVuY2UiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiBTb3VyY2VUeXBlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9Ik5vT2ZFbGVtZW50cyIgVHlwZU5hbWU9Im9wYzpJbnQzMiIgLz4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IkVsZW1lbnRzIiBUeXBlTmFtZT0idWE6RXh0ZW5zaW9uT2JqZWN0IiBMZW5ndGhGaWVsZD0iTm9PZkVsZW1lbnRzIiAvPg0KICA8L29wYzpTdHJ1Y3R1cmVkVHlwZT4NCg0KICA8b3BjOlN0cnVjdHVyZWRUeXBlIE5hbWU9IkRpZ2l0YWxQcm9kdWN0UGFzc3BvcnREYXRhVHlwZSIgQmFzZVR5cGU9InVhOkV4dGVuc2lvbk9iamVjdCI+DQogICAgPG9wYzpEb2N1bWVudGF0aW9uPkNvbXBsZXRlIERpZ2l0YWwgUHJvZHVjdCBQYXNzcG9ydCBzdHJ1Y3R1cmUgZm9yIHJlYWQvd3JpdGUgYXMgYSB1bml0PC9vcGM6RG9jdW1lbnRhdGlvbj4NCiAgICA8b3BjOkZpZWxkIE5hbWU9IkRpZ2l0YWxQcm9kdWN0UGFzc3BvcnRJZCIgVHlwZU5hbWU9Im9wYzpTdHJpbmciIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJVbmlxdWVQcm9kdWN0SWRlbnRpZmllciIgVHlwZU5hbWU9Im9wYzpTdHJpbmciIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJHcmFudWxhcml0eSIgVHlwZU5hbWU9InRuczpHcmFudWxhcml0eUVudW1lcmF0aW9uIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iRHBwU2NoZW1hVmVyc2lvbiIgVHlwZU5hbWU9Im9wYzpTdHJpbmciIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJEcHBTdGF0dXMiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iTGFzdFVwZGF0ZWQiIFR5cGVOYW1lPSJvcGM6RGF0ZVRpbWUiIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJFY29ub21pY09wZXJhdG9ySWQiIFR5cGVOYW1lPSJvcGM6U3RyaW5nIiAvPg0KICAgIDxvcGM6RmllbGQgTmFtZT0iRmFjaWxpdHlJZCIgVHlwZU5hbWU9Im9wYzpTdHJpbmciIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJOb09mQ29udGVudFNwZWNpZmljYXRpb25JZHMiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJDb250ZW50U3BlY2lmaWNhdGlvbklkcyIgVHlwZU5hbWU9Im9wYzpTdHJpbmciIExlbmd0aEZpZWxkPSJOb09mQ29udGVudFNwZWNpZmljYXRpb25JZHMiIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJOb09mRWxlbWVudHMiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+DQogICAgPG9wYzpGaWVsZCBOYW1lPSJFbGVtZW50cyIgVHlwZU5hbWU9InVhOkV4dGVuc2lvbk9iamVjdCIgTGVuZ3RoRmllbGQ9Ik5vT2ZFbGVtZW50cyIgLz4NCiAgPC9vcGM6U3RydWN0dXJlZFR5cGU+DQoNCjwvb3BjOlR5cGVEaWN0aW9uYXJ5Pg==</uax:ByteString>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=50" BrowseName="NamespaceUri" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=48" DataType="i=12">
@@ -387,7 +335,7 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=48</Reference>
     </References>
     <Value>
-      <uax:String>http://opcfoundation.org/UA/DigitalProductPassport/</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">http://opcfoundation.org/UA/DigitalProductPassport/</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=51" BrowseName="Deprecated" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=48" DataType="i=1">
@@ -396,7 +344,7 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=48</Reference>
     </References>
     <Value>
-      <uax:Boolean>true</uax:Boolean>
+      <uax:Boolean xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">true</uax:Boolean>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=52" BrowseName="1:DataElementDataType" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=48" DataType="i=12">
@@ -405,7 +353,7 @@
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=48</Reference>
     </References>
     <Value>
-      <uax:String>DataElementDataType</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">DataElementDataType</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=55" BrowseName="1:RelatedResourceDataType" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=48" DataType="i=12">
@@ -414,7 +362,7 @@
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=48</Reference>
     </References>
     <Value>
-      <uax:String>RelatedResourceDataType</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">RelatedResourceDataType</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=58" BrowseName="1:SingleValuedDataElementDataType" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=48" DataType="i=12">
@@ -423,7 +371,7 @@
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=48</Reference>
     </References>
     <Value>
-      <uax:String>SingleValuedDataElementDataType</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">SingleValuedDataElementDataType</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=61" BrowseName="1:MultiLanguageDataElementDataType" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=48" DataType="i=12">
@@ -432,7 +380,7 @@
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=48</Reference>
     </References>
     <Value>
-      <uax:String>MultiLanguageDataElementDataType</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">MultiLanguageDataElementDataType</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=64" BrowseName="1:MultiValuedDataElementDataType" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=48" DataType="i=12">
@@ -441,7 +389,7 @@
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=48</Reference>
     </References>
     <Value>
-      <uax:String>MultiValuedDataElementDataType</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">MultiValuedDataElementDataType</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=67" BrowseName="1:DataElementCollectionDataType" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=48" DataType="i=12">
@@ -450,7 +398,7 @@
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=48</Reference>
     </References>
     <Value>
-      <uax:String>DataElementCollectionDataType</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">DataElementCollectionDataType</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=70" BrowseName="1:DigitalProductPassportDataType" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=48" DataType="i=12">
@@ -459,7 +407,7 @@
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=48</Reference>
     </References>
     <Value>
-      <uax:String>DigitalProductPassportDataType</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">DigitalProductPassportDataType</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=80" BrowseName="1:CEN.DPP" SymbolicName="DPP_XmlSchema" ReleaseStatus="Deprecated" DataType="i=15">
@@ -477,7 +425,7 @@
       <Reference ReferenceType="i=47" IsForward="false">i=92</Reference>
     </References>
     <Value>
-      <uax:ByteString>PHhzOnNjaGVtYQ0KICB4bWxuczp4cz0iaHR0cDovL3d3dy53My5vcmcvMjAwMS9YTUxTY2hlbWEiDQogIHhtbG5zOnVhPSJodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvVUEvMjAwOC8wMi9UeXBlcy54c2QiDQogIHhtbG5zOnRucz0iaHR0cDovL29wY2ZvdW5kYXRpb24ub3JnL1VBL0RpZ2l0YWxQcm9kdWN0UGFzc3BvcnQvVHlwZXMueHNkIg0KICB0YXJnZXROYW1lc3BhY2U9Imh0dHA6Ly9vcGNmb3VuZGF0aW9uLm9yZy9VQS9EaWdpdGFsUHJvZHVjdFBhc3Nwb3J0L1R5cGVzLnhzZCINCiAgZWxlbWVudEZvcm1EZWZhdWx0PSJxdWFsaWZpZWQiDQo+DQogIDx4czphbm5vdGF0aW9uPg0KICAgIDx4czphcHBpbmZvPg0KICAgICAgPHVhOk1vZGVsIE1vZGVsVXJpPSJodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvVUEvRGlnaXRhbFByb2R1Y3RQYXNzcG9ydC8iIFZlcnNpb249IjEuMC4wIiBQdWJsaWNhdGlvbkRhdGU9IjIwMjYtMDctMDZUMDA6MDA6MDBaIiAvPg0KICAgIDwveHM6YXBwaW5mbz4NCiAgPC94czphbm5vdGF0aW9uPg0KICANCiAgPHhzOmltcG9ydCBuYW1lc3BhY2U9Imh0dHA6Ly9vcGNmb3VuZGF0aW9uLm9yZy9VQS8yMDA4LzAyL1R5cGVzLnhzZCIgLz4NCg0KICA8eHM6c2ltcGxlVHlwZSAgbmFtZT0iR3JhbnVsYXJpdHlFbnVtZXJhdGlvbiI+DQogICAgPHhzOmFubm90YXRpb24+DQogICAgICA8eHM6ZG9jdW1lbnRhdGlvbj5MZXZlbCBvZiBncmFudWxhcml0eSBvZiB0aGUgdW5pcXVlUHJvZHVjdElkZW50aWZpZXI8L3hzOmRvY3VtZW50YXRpb24+DQogICAgPC94czphbm5vdGF0aW9uPg0KICAgIDx4czpyZXN0cmljdGlvbiBiYXNlPSJ4czpzdHJpbmciPg0KICAgICAgPHhzOmVudW1lcmF0aW9uIHZhbHVlPSJNb2RlbF8wIiAvPg0KICAgICAgPHhzOmVudW1lcmF0aW9uIHZhbHVlPSJCYXRjaF8xIiAvPg0KICAgICAgPHhzOmVudW1lcmF0aW9uIHZhbHVlPSJJdGVtXzIiIC8+DQogICAgPC94czpyZXN0cmljdGlvbj4NCiAgPC94czpzaW1wbGVUeXBlPg0KICA8eHM6ZWxlbWVudCBuYW1lPSJHcmFudWxhcml0eUVudW1lcmF0aW9uIiB0eXBlPSJ0bnM6R3JhbnVsYXJpdHlFbnVtZXJhdGlvbiIgLz4NCg0KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTGlzdE9mR3JhbnVsYXJpdHlFbnVtZXJhdGlvbiI+DQogICAgPHhzOnNlcXVlbmNlPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iR3JhbnVsYXJpdHlFbnVtZXJhdGlvbiIgdHlwZT0idG5zOkdyYW51bGFyaXR5RW51bWVyYXRpb24iIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIC8+DQogICAgPC94czpzZXF1ZW5jZT4NCiAgPC94czpjb21wbGV4VHlwZT4NCiAgPHhzOmVsZW1lbnQgbmFtZT0iTGlzdE9mR3JhbnVsYXJpdHlFbnVtZXJhdGlvbiIgdHlwZT0idG5zOkxpc3RPZkdyYW51bGFyaXR5RW51bWVyYXRpb24iIG5pbGxhYmxlPSJ0cnVlIj48L3hzOmVsZW1lbnQ+DQoNCiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9IkRhdGFFbGVtZW50RGF0YVR5cGUiPg0KICAgIDx4czpzZXF1ZW5jZT4NCiAgICAgIDx4czplbGVtZW50IG5hbWU9IkVsZW1lbnRJZCIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iRGljdGlvbmFyeVJlZmVyZW5jZSIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgIDwveHM6c2VxdWVuY2U+DQogIDwveHM6Y29tcGxleFR5cGU+DQogIDx4czplbGVtZW50IG5hbWU9IkRhdGFFbGVtZW50RGF0YVR5cGUiIHR5cGU9InRuczpEYXRhRWxlbWVudERhdGFUeXBlIiAvPg0KDQogIDx4czpjb21wbGV4VHlwZSBuYW1lPSJMaXN0T2ZEYXRhRWxlbWVudERhdGFUeXBlIj4NCiAgICA8eHM6c2VxdWVuY2U+DQogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJEYXRhRWxlbWVudERhdGFUeXBlIiB0eXBlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9InVuYm91bmRlZCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgPC94czpzZXF1ZW5jZT4NCiAgPC94czpjb21wbGV4VHlwZT4NCiAgPHhzOmVsZW1lbnQgbmFtZT0iTGlzdE9mRGF0YUVsZW1lbnREYXRhVHlwZSIgdHlwZT0idG5zOkxpc3RPZkRhdGFFbGVtZW50RGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIj48L3hzOmVsZW1lbnQ+DQoNCiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9IlJlbGF0ZWRSZXNvdXJjZURhdGFUeXBlIj4NCiAgICA8eHM6YW5ub3RhdGlvbj4NCiAgICAgIDx4czpkb2N1bWVudGF0aW9uPlN0cnVjdHVyZSByZXByZXNlbnRpbmcgYSBkb2N1bWVudCBvciBjZXJ0aWZpY2F0ZSByZWZlcmVuY2U8L3hzOmRvY3VtZW50YXRpb24+DQogICAgPC94czphbm5vdGF0aW9uPg0KICAgIDx4czpjb21wbGV4Q29udGVudCBtaXhlZD0iZmFsc2UiPg0KICAgICAgPHhzOmV4dGVuc2lvbiBiYXNlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgICAgIDx4czpzZXF1ZW5jZT4NCiAgICAgICAgICA8eHM6ZWxlbWVudCBuYW1lPSJDb250ZW50VHlwZSIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgICAgICAgIDx4czplbGVtZW50IG5hbWU9IlVybCIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgICAgICAgIDx4czplbGVtZW50IG5hbWU9IlJlc291cmNlVGl0bGUiIHR5cGU9InhzOnN0cmluZyIgbWluT2NjdXJzPSIwIiBuaWxsYWJsZT0idHJ1ZSIgLz4NCiAgICAgICAgICA8eHM6ZWxlbWVudCBuYW1lPSJMYW5ndWFnZSIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgICAgICA8L3hzOnNlcXVlbmNlPg0KICAgICAgPC94czpleHRlbnNpb24+DQogICAgPC94czpjb21wbGV4Q29udGVudD4NCiAgPC94czpjb21wbGV4VHlwZT4NCiAgPHhzOmVsZW1lbnQgbmFtZT0iUmVsYXRlZFJlc291cmNlRGF0YVR5cGUiIHR5cGU9InRuczpSZWxhdGVkUmVzb3VyY2VEYXRhVHlwZSIgLz4NCg0KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTGlzdE9mUmVsYXRlZFJlc291cmNlRGF0YVR5cGUiPg0KICAgIDx4czpzZXF1ZW5jZT4NCiAgICAgIDx4czplbGVtZW50IG5hbWU9IlJlbGF0ZWRSZXNvdXJjZURhdGFUeXBlIiB0eXBlPSJ0bnM6UmVsYXRlZFJlc291cmNlRGF0YVR5cGUiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgIDwveHM6c2VxdWVuY2U+DQogIDwveHM6Y29tcGxleFR5cGU+DQogIDx4czplbGVtZW50IG5hbWU9Ikxpc3RPZlJlbGF0ZWRSZXNvdXJjZURhdGFUeXBlIiB0eXBlPSJ0bnM6TGlzdE9mUmVsYXRlZFJlc291cmNlRGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIj48L3hzOmVsZW1lbnQ+DQoNCiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9IlNpbmdsZVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiPg0KICAgIDx4czphbm5vdGF0aW9uPg0KICAgICAgPHhzOmRvY3VtZW50YXRpb24+U3RydWN0dXJlIHJlcHJlc2VudGluZyBhIHNpbmdsZSBkYXRhIHBvaW50IHdpdGggb25lIHZhbHVlPC94czpkb2N1bWVudGF0aW9uPg0KICAgIDwveHM6YW5ub3RhdGlvbj4NCiAgICA8eHM6Y29tcGxleENvbnRlbnQgbWl4ZWQ9ImZhbHNlIj4NCiAgICAgIDx4czpleHRlbnNpb24gYmFzZT0idG5zOkRhdGFFbGVtZW50RGF0YVR5cGUiPg0KICAgICAgICA8eHM6c2VxdWVuY2U+DQogICAgICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iVmFsdWUiIHR5cGU9InhzOnN0cmluZyIgbWluT2NjdXJzPSIwIiBuaWxsYWJsZT0idHJ1ZSIgLz4NCiAgICAgICAgICA8eHM6ZWxlbWVudCBuYW1lPSJWYWx1ZURhdGFUeXBlIiB0eXBlPSJ4czpzdHJpbmciIG1pbk9jY3Vycz0iMCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgICAgIDwveHM6c2VxdWVuY2U+DQogICAgICA8L3hzOmV4dGVuc2lvbj4NCiAgICA8L3hzOmNvbXBsZXhDb250ZW50Pg0KICA8L3hzOmNvbXBsZXhUeXBlPg0KICA8eHM6ZWxlbWVudCBuYW1lPSJTaW5nbGVWYWx1ZWREYXRhRWxlbWVudERhdGFUeXBlIiB0eXBlPSJ0bnM6U2luZ2xlVmFsdWVkRGF0YUVsZW1lbnREYXRhVHlwZSIgLz4NCg0KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTGlzdE9mU2luZ2xlVmFsdWVkRGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgPHhzOnNlcXVlbmNlPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iU2luZ2xlVmFsdWVkRGF0YUVsZW1lbnREYXRhVHlwZSIgdHlwZT0idG5zOlNpbmdsZVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgIDwveHM6c2VxdWVuY2U+DQogIDwveHM6Y29tcGxleFR5cGU+DQogIDx4czplbGVtZW50IG5hbWU9Ikxpc3RPZlNpbmdsZVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIHR5cGU9InRuczpMaXN0T2ZTaW5nbGVWYWx1ZWREYXRhRWxlbWVudERhdGFUeXBlIiBuaWxsYWJsZT0idHJ1ZSI+PC94czplbGVtZW50Pg0KDQogIDx4czpjb21wbGV4VHlwZSBuYW1lPSJNdWx0aUxhbmd1YWdlRGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgPHhzOmFubm90YXRpb24+DQogICAgICA8eHM6ZG9jdW1lbnRhdGlvbj5TdHJ1Y3R1cmUgcmVwcmVzZW50aW5nIGEgbGFuZ3VhZ2UgZGVwZW5kZW50IGRhdGEgcG9pbnQ8L3hzOmRvY3VtZW50YXRpb24+DQogICAgPC94czphbm5vdGF0aW9uPg0KICAgIDx4czpjb21wbGV4Q29udGVudCBtaXhlZD0iZmFsc2UiPg0KICAgICAgPHhzOmV4dGVuc2lvbiBiYXNlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgICAgIDx4czpzZXF1ZW5jZT4NCiAgICAgICAgICA8eHM6ZWxlbWVudCBuYW1lPSJWYWx1ZXMiIHR5cGU9InVhOkxpc3RPZkxvY2FsaXplZFRleHQiIG1pbk9jY3Vycz0iMCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgICAgIDwveHM6c2VxdWVuY2U+DQogICAgICA8L3hzOmV4dGVuc2lvbj4NCiAgICA8L3hzOmNvbXBsZXhDb250ZW50Pg0KICA8L3hzOmNvbXBsZXhUeXBlPg0KICA8eHM6ZWxlbWVudCBuYW1lPSJNdWx0aUxhbmd1YWdlRGF0YUVsZW1lbnREYXRhVHlwZSIgdHlwZT0idG5zOk11bHRpTGFuZ3VhZ2VEYXRhRWxlbWVudERhdGFUeXBlIiAvPg0KDQogIDx4czpjb21wbGV4VHlwZSBuYW1lPSJMaXN0T2ZNdWx0aUxhbmd1YWdlRGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgPHhzOnNlcXVlbmNlPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iTXVsdGlMYW5ndWFnZURhdGFFbGVtZW50RGF0YVR5cGUiIHR5cGU9InRuczpNdWx0aUxhbmd1YWdlRGF0YUVsZW1lbnREYXRhVHlwZSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9InVuYm91bmRlZCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgPC94czpzZXF1ZW5jZT4NCiAgPC94czpjb21wbGV4VHlwZT4NCiAgPHhzOmVsZW1lbnQgbmFtZT0iTGlzdE9mTXVsdGlMYW5ndWFnZURhdGFFbGVtZW50RGF0YVR5cGUiIHR5cGU9InRuczpMaXN0T2ZNdWx0aUxhbmd1YWdlRGF0YUVsZW1lbnREYXRhVHlwZSIgbmlsbGFibGU9InRydWUiPjwveHM6ZWxlbWVudD4NCg0KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTXVsdGlWYWx1ZWREYXRhRWxlbWVudERhdGFUeXBlIj4NCiAgICA8eHM6YW5ub3RhdGlvbj4NCiAgICAgIDx4czpkb2N1bWVudGF0aW9uPlN0cnVjdHVyZSByZXByZXNlbnRpbmcgYSBsaXN0IG9mIGRhdGEgZWxlbWVudHMgb2YgdGhlIHNhbWUgdHlwZTwveHM6ZG9jdW1lbnRhdGlvbj4NCiAgICA8L3hzOmFubm90YXRpb24+DQogICAgPHhzOmNvbXBsZXhDb250ZW50IG1peGVkPSJmYWxzZSI+DQogICAgICA8eHM6ZXh0ZW5zaW9uIGJhc2U9InRuczpEYXRhRWxlbWVudERhdGFUeXBlIj4NCiAgICAgICAgPHhzOnNlcXVlbmNlPg0KICAgICAgICAgIDx4czplbGVtZW50IG5hbWU9IlZhbHVlRGF0YVR5cGUiIHR5cGU9InhzOnN0cmluZyIgbWluT2NjdXJzPSIwIiBuaWxsYWJsZT0idHJ1ZSIgLz4NCiAgICAgICAgICA8eHM6ZWxlbWVudCBuYW1lPSJFbGVtZW50cyIgdHlwZT0idG5zOkxpc3RPZlNpbmdsZVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIG1pbk9jY3Vycz0iMCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgICAgIDwveHM6c2VxdWVuY2U+DQogICAgICA8L3hzOmV4dGVuc2lvbj4NCiAgICA8L3hzOmNvbXBsZXhDb250ZW50Pg0KICA8L3hzOmNvbXBsZXhUeXBlPg0KICA8eHM6ZWxlbWVudCBuYW1lPSJNdWx0aVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIHR5cGU9InRuczpNdWx0aVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIC8+DQoNCiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9Ikxpc3RPZk11bHRpVmFsdWVkRGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgPHhzOnNlcXVlbmNlPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iTXVsdGlWYWx1ZWREYXRhRWxlbWVudERhdGFUeXBlIiB0eXBlPSJ0bnM6TXVsdGlWYWx1ZWREYXRhRWxlbWVudERhdGFUeXBlIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0idW5ib3VuZGVkIiBuaWxsYWJsZT0idHJ1ZSIgLz4NCiAgICA8L3hzOnNlcXVlbmNlPg0KICA8L3hzOmNvbXBsZXhUeXBlPg0KICA8eHM6ZWxlbWVudCBuYW1lPSJMaXN0T2ZNdWx0aVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIHR5cGU9InRuczpMaXN0T2ZNdWx0aVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIj48L3hzOmVsZW1lbnQ+DQoNCiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9IkRhdGFFbGVtZW50Q29sbGVjdGlvbkRhdGFUeXBlIj4NCiAgICA8eHM6YW5ub3RhdGlvbj4NCiAgICAgIDx4czpkb2N1bWVudGF0aW9uPlN0cnVjdHVyZSByZXByZXNlbnRpbmcgYSBjb2xsZWN0aW9uIG9mIERhdGFFbGVtZW50cyAoc3VwcG9ydHMgbmVzdGluZyk8L3hzOmRvY3VtZW50YXRpb24+DQogICAgPC94czphbm5vdGF0aW9uPg0KICAgIDx4czpjb21wbGV4Q29udGVudCBtaXhlZD0iZmFsc2UiPg0KICAgICAgPHhzOmV4dGVuc2lvbiBiYXNlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgICAgIDx4czpzZXF1ZW5jZT4NCiAgICAgICAgICA8eHM6ZWxlbWVudCBuYW1lPSJFbGVtZW50cyIgdHlwZT0idWE6TGlzdE9mRXh0ZW5zaW9uT2JqZWN0IiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgICAgICA8L3hzOnNlcXVlbmNlPg0KICAgICAgPC94czpleHRlbnNpb24+DQogICAgPC94czpjb21wbGV4Q29udGVudD4NCiAgPC94czpjb21wbGV4VHlwZT4NCiAgPHhzOmVsZW1lbnQgbmFtZT0iRGF0YUVsZW1lbnRDb2xsZWN0aW9uRGF0YVR5cGUiIHR5cGU9InRuczpEYXRhRWxlbWVudENvbGxlY3Rpb25EYXRhVHlwZSIgLz4NCg0KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTGlzdE9mRGF0YUVsZW1lbnRDb2xsZWN0aW9uRGF0YVR5cGUiPg0KICAgIDx4czpzZXF1ZW5jZT4NCiAgICAgIDx4czplbGVtZW50IG5hbWU9IkRhdGFFbGVtZW50Q29sbGVjdGlvbkRhdGFUeXBlIiB0eXBlPSJ0bnM6RGF0YUVsZW1lbnRDb2xsZWN0aW9uRGF0YVR5cGUiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgIDwveHM6c2VxdWVuY2U+DQogIDwveHM6Y29tcGxleFR5cGU+DQogIDx4czplbGVtZW50IG5hbWU9Ikxpc3RPZkRhdGFFbGVtZW50Q29sbGVjdGlvbkRhdGFUeXBlIiB0eXBlPSJ0bnM6TGlzdE9mRGF0YUVsZW1lbnRDb2xsZWN0aW9uRGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIj48L3hzOmVsZW1lbnQ+DQoNCiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9IkRpZ2l0YWxQcm9kdWN0UGFzc3BvcnREYXRhVHlwZSI+DQogICAgPHhzOmFubm90YXRpb24+DQogICAgICA8eHM6ZG9jdW1lbnRhdGlvbj5Db21wbGV0ZSBEaWdpdGFsIFByb2R1Y3QgUGFzc3BvcnQgc3RydWN0dXJlIGZvciByZWFkL3dyaXRlIGFzIGEgdW5pdDwveHM6ZG9jdW1lbnRhdGlvbj4NCiAgICA8L3hzOmFubm90YXRpb24+DQogICAgPHhzOnNlcXVlbmNlPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iRGlnaXRhbFByb2R1Y3RQYXNzcG9ydElkIiB0eXBlPSJ4czpzdHJpbmciIG1pbk9jY3Vycz0iMCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJVbmlxdWVQcm9kdWN0SWRlbnRpZmllciIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iR3JhbnVsYXJpdHkiIHR5cGU9InRuczpHcmFudWxhcml0eUVudW1lcmF0aW9uIiBtaW5PY2N1cnM9IjAiIC8+DQogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJEcHBTY2hlbWFWZXJzaW9uIiB0eXBlPSJ4czpzdHJpbmciIG1pbk9jY3Vycz0iMCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJEcHBTdGF0dXMiIHR5cGU9InhzOnN0cmluZyIgbWluT2NjdXJzPSIwIiBuaWxsYWJsZT0idHJ1ZSIgLz4NCiAgICAgIDx4czplbGVtZW50IG5hbWU9Ikxhc3RVcGRhdGVkIiB0eXBlPSJ4czpkYXRlVGltZSIgbWluT2NjdXJzPSIwIiAvPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iRWNvbm9taWNPcGVyYXRvcklkIiB0eXBlPSJ4czpzdHJpbmciIG1pbk9jY3Vycz0iMCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJGYWNpbGl0eUlkIiB0eXBlPSJ4czpzdHJpbmciIG1pbk9jY3Vycz0iMCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJDb250ZW50U3BlY2lmaWNhdGlvbklkcyIgdHlwZT0idWE6TGlzdE9mU3RyaW5nIiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iRWxlbWVudHMiIHR5cGU9InVhOkxpc3RPZkV4dGVuc2lvbk9iamVjdCIgbWluT2NjdXJzPSIwIiBuaWxsYWJsZT0idHJ1ZSIgLz4NCiAgICA8L3hzOnNlcXVlbmNlPg0KICA8L3hzOmNvbXBsZXhUeXBlPg0KICA8eHM6ZWxlbWVudCBuYW1lPSJEaWdpdGFsUHJvZHVjdFBhc3Nwb3J0RGF0YVR5cGUiIHR5cGU9InRuczpEaWdpdGFsUHJvZHVjdFBhc3Nwb3J0RGF0YVR5cGUiIC8+DQoNCiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9Ikxpc3RPZkRpZ2l0YWxQcm9kdWN0UGFzc3BvcnREYXRhVHlwZSI+DQogICAgPHhzOnNlcXVlbmNlPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iRGlnaXRhbFByb2R1Y3RQYXNzcG9ydERhdGFUeXBlIiB0eXBlPSJ0bnM6RGlnaXRhbFByb2R1Y3RQYXNzcG9ydERhdGFUeXBlIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0idW5ib3VuZGVkIiBuaWxsYWJsZT0idHJ1ZSIgLz4NCiAgICA8L3hzOnNlcXVlbmNlPg0KICA8L3hzOmNvbXBsZXhUeXBlPg0KICA8eHM6ZWxlbWVudCBuYW1lPSJMaXN0T2ZEaWdpdGFsUHJvZHVjdFBhc3Nwb3J0RGF0YVR5cGUiIHR5cGU9InRuczpMaXN0T2ZEaWdpdGFsUHJvZHVjdFBhc3Nwb3J0RGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIj48L3hzOmVsZW1lbnQ+DQoNCjwveHM6c2NoZW1hPg==</uax:ByteString>
+      <uax:ByteString xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">PHhzOnNjaGVtYQ0KICB4bWxuczp4cz0iaHR0cDovL3d3dy53My5vcmcvMjAwMS9YTUxTY2hlbWEiDQogIHhtbG5zOnVhPSJodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvVUEvMjAwOC8wMi9UeXBlcy54c2QiDQogIHhtbG5zOnRucz0iaHR0cDovL2Nlbi5ldS9VQS9EaWdpdGFsUHJvZHVjdFBhc3Nwb3J0L1R5cGVzLnhzZCINCiAgdGFyZ2V0TmFtZXNwYWNlPSJodHRwOi8vY2VuLmV1L1VBL0RpZ2l0YWxQcm9kdWN0UGFzc3BvcnQvVHlwZXMueHNkIg0KICBlbGVtZW50Rm9ybURlZmF1bHQ9InF1YWxpZmllZCINCj4NCiAgPHhzOmFubm90YXRpb24+DQogICAgPHhzOmFwcGluZm8+DQogICAgICA8dWE6TW9kZWwgTW9kZWxVcmk9Imh0dHA6Ly9jZW4uZXUvVUEvRGlnaXRhbFByb2R1Y3RQYXNzcG9ydC8iIFZlcnNpb249IjEuMC4wIiBQdWJsaWNhdGlvbkRhdGU9IjIwMTYtMDItMDJUMDA6MDA6MDBaIiAvPg0KICAgIDwveHM6YXBwaW5mbz4NCiAgPC94czphbm5vdGF0aW9uPg0KICANCiAgPHhzOmltcG9ydCBuYW1lc3BhY2U9Imh0dHA6Ly9vcGNmb3VuZGF0aW9uLm9yZy9VQS8yMDA4LzAyL1R5cGVzLnhzZCIgLz4NCg0KICA8eHM6c2ltcGxlVHlwZSAgbmFtZT0iR3JhbnVsYXJpdHlFbnVtZXJhdGlvbiI+DQogICAgPHhzOmFubm90YXRpb24+DQogICAgICA8eHM6ZG9jdW1lbnRhdGlvbj5MZXZlbCBvZiBncmFudWxhcml0eSBvZiB0aGUgdW5pcXVlUHJvZHVjdElkZW50aWZpZXI8L3hzOmRvY3VtZW50YXRpb24+DQogICAgPC94czphbm5vdGF0aW9uPg0KICAgIDx4czpyZXN0cmljdGlvbiBiYXNlPSJ4czpzdHJpbmciPg0KICAgICAgPHhzOmVudW1lcmF0aW9uIHZhbHVlPSJNb2RlbF8wIiAvPg0KICAgICAgPHhzOmVudW1lcmF0aW9uIHZhbHVlPSJCYXRjaF8xIiAvPg0KICAgICAgPHhzOmVudW1lcmF0aW9uIHZhbHVlPSJJdGVtXzIiIC8+DQogICAgPC94czpyZXN0cmljdGlvbj4NCiAgPC94czpzaW1wbGVUeXBlPg0KICA8eHM6ZWxlbWVudCBuYW1lPSJHcmFudWxhcml0eUVudW1lcmF0aW9uIiB0eXBlPSJ0bnM6R3JhbnVsYXJpdHlFbnVtZXJhdGlvbiIgLz4NCg0KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTGlzdE9mR3JhbnVsYXJpdHlFbnVtZXJhdGlvbiI+DQogICAgPHhzOnNlcXVlbmNlPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iR3JhbnVsYXJpdHlFbnVtZXJhdGlvbiIgdHlwZT0idG5zOkdyYW51bGFyaXR5RW51bWVyYXRpb24iIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIC8+DQogICAgPC94czpzZXF1ZW5jZT4NCiAgPC94czpjb21wbGV4VHlwZT4NCiAgPHhzOmVsZW1lbnQgbmFtZT0iTGlzdE9mR3JhbnVsYXJpdHlFbnVtZXJhdGlvbiIgdHlwZT0idG5zOkxpc3RPZkdyYW51bGFyaXR5RW51bWVyYXRpb24iIG5pbGxhYmxlPSJ0cnVlIj48L3hzOmVsZW1lbnQ+DQoNCiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9IkRhdGFFbGVtZW50RGF0YVR5cGUiPg0KICAgIDx4czpzZXF1ZW5jZT4NCiAgICAgIDx4czplbGVtZW50IG5hbWU9IkVsZW1lbnRJZCIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iRGljdGlvbmFyeVJlZmVyZW5jZSIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgIDwveHM6c2VxdWVuY2U+DQogIDwveHM6Y29tcGxleFR5cGU+DQogIDx4czplbGVtZW50IG5hbWU9IkRhdGFFbGVtZW50RGF0YVR5cGUiIHR5cGU9InRuczpEYXRhRWxlbWVudERhdGFUeXBlIiAvPg0KDQogIDx4czpjb21wbGV4VHlwZSBuYW1lPSJMaXN0T2ZEYXRhRWxlbWVudERhdGFUeXBlIj4NCiAgICA8eHM6c2VxdWVuY2U+DQogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJEYXRhRWxlbWVudERhdGFUeXBlIiB0eXBlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9InVuYm91bmRlZCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgPC94czpzZXF1ZW5jZT4NCiAgPC94czpjb21wbGV4VHlwZT4NCiAgPHhzOmVsZW1lbnQgbmFtZT0iTGlzdE9mRGF0YUVsZW1lbnREYXRhVHlwZSIgdHlwZT0idG5zOkxpc3RPZkRhdGFFbGVtZW50RGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIj48L3hzOmVsZW1lbnQ+DQoNCiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9IlJlbGF0ZWRSZXNvdXJjZURhdGFUeXBlIj4NCiAgICA8eHM6YW5ub3RhdGlvbj4NCiAgICAgIDx4czpkb2N1bWVudGF0aW9uPlN0cnVjdHVyZSByZXByZXNlbnRpbmcgYSBkb2N1bWVudCBvciBjZXJ0aWZpY2F0ZSByZWZlcmVuY2U8L3hzOmRvY3VtZW50YXRpb24+DQogICAgPC94czphbm5vdGF0aW9uPg0KICAgIDx4czpjb21wbGV4Q29udGVudCBtaXhlZD0iZmFsc2UiPg0KICAgICAgPHhzOmV4dGVuc2lvbiBiYXNlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgICAgIDx4czpzZXF1ZW5jZT4NCiAgICAgICAgICA8eHM6ZWxlbWVudCBuYW1lPSJDb250ZW50VHlwZSIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgICAgICAgIDx4czplbGVtZW50IG5hbWU9IlVybCIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgICAgICAgIDx4czplbGVtZW50IG5hbWU9IlJlc291cmNlVGl0bGUiIHR5cGU9InhzOnN0cmluZyIgbWluT2NjdXJzPSIwIiBuaWxsYWJsZT0idHJ1ZSIgLz4NCiAgICAgICAgICA8eHM6ZWxlbWVudCBuYW1lPSJMYW5ndWFnZSIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgICAgICA8L3hzOnNlcXVlbmNlPg0KICAgICAgPC94czpleHRlbnNpb24+DQogICAgPC94czpjb21wbGV4Q29udGVudD4NCiAgPC94czpjb21wbGV4VHlwZT4NCiAgPHhzOmVsZW1lbnQgbmFtZT0iUmVsYXRlZFJlc291cmNlRGF0YVR5cGUiIHR5cGU9InRuczpSZWxhdGVkUmVzb3VyY2VEYXRhVHlwZSIgLz4NCg0KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTGlzdE9mUmVsYXRlZFJlc291cmNlRGF0YVR5cGUiPg0KICAgIDx4czpzZXF1ZW5jZT4NCiAgICAgIDx4czplbGVtZW50IG5hbWU9IlJlbGF0ZWRSZXNvdXJjZURhdGFUeXBlIiB0eXBlPSJ0bnM6UmVsYXRlZFJlc291cmNlRGF0YVR5cGUiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgIDwveHM6c2VxdWVuY2U+DQogIDwveHM6Y29tcGxleFR5cGU+DQogIDx4czplbGVtZW50IG5hbWU9Ikxpc3RPZlJlbGF0ZWRSZXNvdXJjZURhdGFUeXBlIiB0eXBlPSJ0bnM6TGlzdE9mUmVsYXRlZFJlc291cmNlRGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIj48L3hzOmVsZW1lbnQ+DQoNCiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9IlNpbmdsZVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiPg0KICAgIDx4czphbm5vdGF0aW9uPg0KICAgICAgPHhzOmRvY3VtZW50YXRpb24+U3RydWN0dXJlIHJlcHJlc2VudGluZyBhIHNpbmdsZSBkYXRhIHBvaW50IHdpdGggb25lIHZhbHVlPC94czpkb2N1bWVudGF0aW9uPg0KICAgIDwveHM6YW5ub3RhdGlvbj4NCiAgICA8eHM6Y29tcGxleENvbnRlbnQgbWl4ZWQ9ImZhbHNlIj4NCiAgICAgIDx4czpleHRlbnNpb24gYmFzZT0idG5zOkRhdGFFbGVtZW50RGF0YVR5cGUiPg0KICAgICAgICA8eHM6c2VxdWVuY2U+DQogICAgICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iVmFsdWUiIHR5cGU9InhzOnN0cmluZyIgbWluT2NjdXJzPSIwIiBuaWxsYWJsZT0idHJ1ZSIgLz4NCiAgICAgICAgICA8eHM6ZWxlbWVudCBuYW1lPSJWYWx1ZURhdGFUeXBlIiB0eXBlPSJ4czpzdHJpbmciIG1pbk9jY3Vycz0iMCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgICAgIDwveHM6c2VxdWVuY2U+DQogICAgICA8L3hzOmV4dGVuc2lvbj4NCiAgICA8L3hzOmNvbXBsZXhDb250ZW50Pg0KICA8L3hzOmNvbXBsZXhUeXBlPg0KICA8eHM6ZWxlbWVudCBuYW1lPSJTaW5nbGVWYWx1ZWREYXRhRWxlbWVudERhdGFUeXBlIiB0eXBlPSJ0bnM6U2luZ2xlVmFsdWVkRGF0YUVsZW1lbnREYXRhVHlwZSIgLz4NCg0KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTGlzdE9mU2luZ2xlVmFsdWVkRGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgPHhzOnNlcXVlbmNlPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iU2luZ2xlVmFsdWVkRGF0YUVsZW1lbnREYXRhVHlwZSIgdHlwZT0idG5zOlNpbmdsZVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgIDwveHM6c2VxdWVuY2U+DQogIDwveHM6Y29tcGxleFR5cGU+DQogIDx4czplbGVtZW50IG5hbWU9Ikxpc3RPZlNpbmdsZVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIHR5cGU9InRuczpMaXN0T2ZTaW5nbGVWYWx1ZWREYXRhRWxlbWVudERhdGFUeXBlIiBuaWxsYWJsZT0idHJ1ZSI+PC94czplbGVtZW50Pg0KDQogIDx4czpjb21wbGV4VHlwZSBuYW1lPSJNdWx0aUxhbmd1YWdlRGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgPHhzOmFubm90YXRpb24+DQogICAgICA8eHM6ZG9jdW1lbnRhdGlvbj5TdHJ1Y3R1cmUgcmVwcmVzZW50aW5nIGEgbGFuZ3VhZ2UgZGVwZW5kZW50IGRhdGEgcG9pbnQ8L3hzOmRvY3VtZW50YXRpb24+DQogICAgPC94czphbm5vdGF0aW9uPg0KICAgIDx4czpjb21wbGV4Q29udGVudCBtaXhlZD0iZmFsc2UiPg0KICAgICAgPHhzOmV4dGVuc2lvbiBiYXNlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgICAgIDx4czpzZXF1ZW5jZT4NCiAgICAgICAgICA8eHM6ZWxlbWVudCBuYW1lPSJWYWx1ZXMiIHR5cGU9InVhOkxpc3RPZkxvY2FsaXplZFRleHQiIG1pbk9jY3Vycz0iMCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgICAgIDwveHM6c2VxdWVuY2U+DQogICAgICA8L3hzOmV4dGVuc2lvbj4NCiAgICA8L3hzOmNvbXBsZXhDb250ZW50Pg0KICA8L3hzOmNvbXBsZXhUeXBlPg0KICA8eHM6ZWxlbWVudCBuYW1lPSJNdWx0aUxhbmd1YWdlRGF0YUVsZW1lbnREYXRhVHlwZSIgdHlwZT0idG5zOk11bHRpTGFuZ3VhZ2VEYXRhRWxlbWVudERhdGFUeXBlIiAvPg0KDQogIDx4czpjb21wbGV4VHlwZSBuYW1lPSJMaXN0T2ZNdWx0aUxhbmd1YWdlRGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgPHhzOnNlcXVlbmNlPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iTXVsdGlMYW5ndWFnZURhdGFFbGVtZW50RGF0YVR5cGUiIHR5cGU9InRuczpNdWx0aUxhbmd1YWdlRGF0YUVsZW1lbnREYXRhVHlwZSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9InVuYm91bmRlZCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgPC94czpzZXF1ZW5jZT4NCiAgPC94czpjb21wbGV4VHlwZT4NCiAgPHhzOmVsZW1lbnQgbmFtZT0iTGlzdE9mTXVsdGlMYW5ndWFnZURhdGFFbGVtZW50RGF0YVR5cGUiIHR5cGU9InRuczpMaXN0T2ZNdWx0aUxhbmd1YWdlRGF0YUVsZW1lbnREYXRhVHlwZSIgbmlsbGFibGU9InRydWUiPjwveHM6ZWxlbWVudD4NCg0KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTXVsdGlWYWx1ZWREYXRhRWxlbWVudERhdGFUeXBlIj4NCiAgICA8eHM6YW5ub3RhdGlvbj4NCiAgICAgIDx4czpkb2N1bWVudGF0aW9uPlN0cnVjdHVyZSByZXByZXNlbnRpbmcgYSBsaXN0IG9mIGRhdGEgZWxlbWVudHMgb2YgdGhlIHNhbWUgdHlwZTwveHM6ZG9jdW1lbnRhdGlvbj4NCiAgICA8L3hzOmFubm90YXRpb24+DQogICAgPHhzOmNvbXBsZXhDb250ZW50IG1peGVkPSJmYWxzZSI+DQogICAgICA8eHM6ZXh0ZW5zaW9uIGJhc2U9InRuczpEYXRhRWxlbWVudERhdGFUeXBlIj4NCiAgICAgICAgPHhzOnNlcXVlbmNlPg0KICAgICAgICAgIDx4czplbGVtZW50IG5hbWU9IlZhbHVlRGF0YVR5cGUiIHR5cGU9InhzOnN0cmluZyIgbWluT2NjdXJzPSIwIiBuaWxsYWJsZT0idHJ1ZSIgLz4NCiAgICAgICAgICA8eHM6ZWxlbWVudCBuYW1lPSJFbGVtZW50cyIgdHlwZT0idG5zOkxpc3RPZlNpbmdsZVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIG1pbk9jY3Vycz0iMCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgICAgIDwveHM6c2VxdWVuY2U+DQogICAgICA8L3hzOmV4dGVuc2lvbj4NCiAgICA8L3hzOmNvbXBsZXhDb250ZW50Pg0KICA8L3hzOmNvbXBsZXhUeXBlPg0KICA8eHM6ZWxlbWVudCBuYW1lPSJNdWx0aVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIHR5cGU9InRuczpNdWx0aVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIC8+DQoNCiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9Ikxpc3RPZk11bHRpVmFsdWVkRGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgPHhzOnNlcXVlbmNlPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iTXVsdGlWYWx1ZWREYXRhRWxlbWVudERhdGFUeXBlIiB0eXBlPSJ0bnM6TXVsdGlWYWx1ZWREYXRhRWxlbWVudERhdGFUeXBlIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0idW5ib3VuZGVkIiBuaWxsYWJsZT0idHJ1ZSIgLz4NCiAgICA8L3hzOnNlcXVlbmNlPg0KICA8L3hzOmNvbXBsZXhUeXBlPg0KICA8eHM6ZWxlbWVudCBuYW1lPSJMaXN0T2ZNdWx0aVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIHR5cGU9InRuczpMaXN0T2ZNdWx0aVZhbHVlZERhdGFFbGVtZW50RGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIj48L3hzOmVsZW1lbnQ+DQoNCiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9IkRhdGFFbGVtZW50Q29sbGVjdGlvbkRhdGFUeXBlIj4NCiAgICA8eHM6YW5ub3RhdGlvbj4NCiAgICAgIDx4czpkb2N1bWVudGF0aW9uPlN0cnVjdHVyZSByZXByZXNlbnRpbmcgYSBjb2xsZWN0aW9uIG9mIERhdGFFbGVtZW50cyAoc3VwcG9ydHMgbmVzdGluZyk8L3hzOmRvY3VtZW50YXRpb24+DQogICAgPC94czphbm5vdGF0aW9uPg0KICAgIDx4czpjb21wbGV4Q29udGVudCBtaXhlZD0iZmFsc2UiPg0KICAgICAgPHhzOmV4dGVuc2lvbiBiYXNlPSJ0bnM6RGF0YUVsZW1lbnREYXRhVHlwZSI+DQogICAgICAgIDx4czpzZXF1ZW5jZT4NCiAgICAgICAgICA8eHM6ZWxlbWVudCBuYW1lPSJFbGVtZW50cyIgdHlwZT0idWE6TGlzdE9mRXh0ZW5zaW9uT2JqZWN0IiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgICAgICA8L3hzOnNlcXVlbmNlPg0KICAgICAgPC94czpleHRlbnNpb24+DQogICAgPC94czpjb21wbGV4Q29udGVudD4NCiAgPC94czpjb21wbGV4VHlwZT4NCiAgPHhzOmVsZW1lbnQgbmFtZT0iRGF0YUVsZW1lbnRDb2xsZWN0aW9uRGF0YVR5cGUiIHR5cGU9InRuczpEYXRhRWxlbWVudENvbGxlY3Rpb25EYXRhVHlwZSIgLz4NCg0KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTGlzdE9mRGF0YUVsZW1lbnRDb2xsZWN0aW9uRGF0YVR5cGUiPg0KICAgIDx4czpzZXF1ZW5jZT4NCiAgICAgIDx4czplbGVtZW50IG5hbWU9IkRhdGFFbGVtZW50Q29sbGVjdGlvbkRhdGFUeXBlIiB0eXBlPSJ0bnM6RGF0YUVsZW1lbnRDb2xsZWN0aW9uRGF0YVR5cGUiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgIDwveHM6c2VxdWVuY2U+DQogIDwveHM6Y29tcGxleFR5cGU+DQogIDx4czplbGVtZW50IG5hbWU9Ikxpc3RPZkRhdGFFbGVtZW50Q29sbGVjdGlvbkRhdGFUeXBlIiB0eXBlPSJ0bnM6TGlzdE9mRGF0YUVsZW1lbnRDb2xsZWN0aW9uRGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIj48L3hzOmVsZW1lbnQ+DQoNCiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9IkRpZ2l0YWxQcm9kdWN0UGFzc3BvcnREYXRhVHlwZSI+DQogICAgPHhzOmFubm90YXRpb24+DQogICAgICA8eHM6ZG9jdW1lbnRhdGlvbj5Db21wbGV0ZSBEaWdpdGFsIFByb2R1Y3QgUGFzc3BvcnQgc3RydWN0dXJlIGZvciByZWFkL3dyaXRlIGFzIGEgdW5pdDwveHM6ZG9jdW1lbnRhdGlvbj4NCiAgICA8L3hzOmFubm90YXRpb24+DQogICAgPHhzOnNlcXVlbmNlPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iRGlnaXRhbFByb2R1Y3RQYXNzcG9ydElkIiB0eXBlPSJ4czpzdHJpbmciIG1pbk9jY3Vycz0iMCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJVbmlxdWVQcm9kdWN0SWRlbnRpZmllciIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iR3JhbnVsYXJpdHkiIHR5cGU9InRuczpHcmFudWxhcml0eUVudW1lcmF0aW9uIiBtaW5PY2N1cnM9IjAiIC8+DQogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJEcHBTY2hlbWFWZXJzaW9uIiB0eXBlPSJ4czpzdHJpbmciIG1pbk9jY3Vycz0iMCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJEcHBTdGF0dXMiIHR5cGU9InhzOnN0cmluZyIgbWluT2NjdXJzPSIwIiBuaWxsYWJsZT0idHJ1ZSIgLz4NCiAgICAgIDx4czplbGVtZW50IG5hbWU9Ikxhc3RVcGRhdGVkIiB0eXBlPSJ4czpkYXRlVGltZSIgbWluT2NjdXJzPSIwIiAvPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iRWNvbm9taWNPcGVyYXRvcklkIiB0eXBlPSJ4czpzdHJpbmciIG1pbk9jY3Vycz0iMCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJGYWNpbGl0eUlkIiB0eXBlPSJ4czpzdHJpbmciIG1pbk9jY3Vycz0iMCIgbmlsbGFibGU9InRydWUiIC8+DQogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJDb250ZW50U3BlY2lmaWNhdGlvbklkcyIgdHlwZT0idWE6TGlzdE9mU3RyaW5nIiBtaW5PY2N1cnM9IjAiIG5pbGxhYmxlPSJ0cnVlIiAvPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iRWxlbWVudHMiIHR5cGU9InVhOkxpc3RPZkV4dGVuc2lvbk9iamVjdCIgbWluT2NjdXJzPSIwIiBuaWxsYWJsZT0idHJ1ZSIgLz4NCiAgICA8L3hzOnNlcXVlbmNlPg0KICA8L3hzOmNvbXBsZXhUeXBlPg0KICA8eHM6ZWxlbWVudCBuYW1lPSJEaWdpdGFsUHJvZHVjdFBhc3Nwb3J0RGF0YVR5cGUiIHR5cGU9InRuczpEaWdpdGFsUHJvZHVjdFBhc3Nwb3J0RGF0YVR5cGUiIC8+DQoNCiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9Ikxpc3RPZkRpZ2l0YWxQcm9kdWN0UGFzc3BvcnREYXRhVHlwZSI+DQogICAgPHhzOnNlcXVlbmNlPg0KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iRGlnaXRhbFByb2R1Y3RQYXNzcG9ydERhdGFUeXBlIiB0eXBlPSJ0bnM6RGlnaXRhbFByb2R1Y3RQYXNzcG9ydERhdGFUeXBlIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0idW5ib3VuZGVkIiBuaWxsYWJsZT0idHJ1ZSIgLz4NCiAgICA8L3hzOnNlcXVlbmNlPg0KICA8L3hzOmNvbXBsZXhUeXBlPg0KICA8eHM6ZWxlbWVudCBuYW1lPSJMaXN0T2ZEaWdpdGFsUHJvZHVjdFBhc3Nwb3J0RGF0YVR5cGUiIHR5cGU9InRuczpMaXN0T2ZEaWdpdGFsUHJvZHVjdFBhc3Nwb3J0RGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIj48L3hzOmVsZW1lbnQ+DQoNCjwveHM6c2NoZW1hPg==</uax:ByteString>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=82" BrowseName="NamespaceUri" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=80" DataType="i=12">
@@ -486,7 +434,7 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=80</Reference>
     </References>
     <Value>
-      <uax:String>http://opcfoundation.org/UA/DigitalProductPassport/Types.xsd</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">http://opcfoundation.org/UA/DigitalProductPassport/Types.xsd</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=83" BrowseName="Deprecated" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=80" DataType="i=1">
@@ -495,7 +443,7 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=80</Reference>
     </References>
     <Value>
-      <uax:Boolean>true</uax:Boolean>
+      <uax:Boolean xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">true</uax:Boolean>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=84" BrowseName="1:DataElementDataType" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=80" DataType="i=12">
@@ -504,7 +452,7 @@
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=80</Reference>
     </References>
     <Value>
-      <uax:String>//xs:element[@name='DataElementDataType']</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">//xs:element[@name='DataElementDataType']</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=87" BrowseName="1:RelatedResourceDataType" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=80" DataType="i=12">
@@ -513,7 +461,7 @@
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=80</Reference>
     </References>
     <Value>
-      <uax:String>//xs:element[@name='RelatedResourceDataType']</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">//xs:element[@name='RelatedResourceDataType']</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=90" BrowseName="1:SingleValuedDataElementDataType" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=80" DataType="i=12">
@@ -522,7 +470,7 @@
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=80</Reference>
     </References>
     <Value>
-      <uax:String>//xs:element[@name='SingleValuedDataElementDataType']</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">//xs:element[@name='SingleValuedDataElementDataType']</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=93" BrowseName="1:MultiLanguageDataElementDataType" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=80" DataType="i=12">
@@ -531,7 +479,7 @@
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=80</Reference>
     </References>
     <Value>
-      <uax:String>//xs:element[@name='MultiLanguageDataElementDataType']</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">//xs:element[@name='MultiLanguageDataElementDataType']</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=96" BrowseName="1:MultiValuedDataElementDataType" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=80" DataType="i=12">
@@ -540,7 +488,7 @@
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=80</Reference>
     </References>
     <Value>
-      <uax:String>//xs:element[@name='MultiValuedDataElementDataType']</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">//xs:element[@name='MultiValuedDataElementDataType']</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=99" BrowseName="1:DataElementCollectionDataType" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=80" DataType="i=12">
@@ -549,7 +497,7 @@
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=80</Reference>
     </References>
     <Value>
-      <uax:String>//xs:element[@name='DataElementCollectionDataType']</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">//xs:element[@name='DataElementCollectionDataType']</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=102" BrowseName="1:DigitalProductPassportDataType" ReleaseStatus="Deprecated" ParentNodeId="ns=1;i=80" DataType="i=12">
@@ -558,7 +506,7 @@
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=80</Reference>
     </References>
     <Value>
-      <uax:String>//xs:element[@name='DigitalProductPassportDataType']</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">//xs:element[@name='DigitalProductPassportDataType']</uax:String>
     </Value>
   </UAVariable>
   <UAObject NodeId="ns=1;i=112" BrowseName="1:http://opcfoundation.org/UA/DigitalProductPassport/" ParentNodeId="i=11715">
@@ -566,7 +514,7 @@
     <References>
       <Reference ReferenceType="i=40">i=11616</Reference>
       <Reference ReferenceType="i=47" IsForward="false">i=11715</Reference>
-      <Reference ReferenceType="i=46">ns=1;i=126</Reference>
+      <Reference ReferenceType="i=46">ns=1;s=NamespaceMetadata.ModelVersion</Reference>
     </References>
   </UAObject>
   <UAVariable NodeId="ns=1;i=119" BrowseName="StaticStringNodeIdPattern" ParentNodeId="ns=1;i=112" DataType="i=12">
@@ -581,7 +529,7 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=112</Reference>
     </References>
     <Value>
-      <uax:String>1.0.0</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">1.0.0</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=117" BrowseName="StaticNodeIdTypes" ParentNodeId="ns=1;i=112" DataType="i=256" ValueRank="1" ArrayDimensions="0">
@@ -590,7 +538,7 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=112</Reference>
     </References>
     <Value>
-      <uax:ListOfInt32>
+      <uax:ListOfInt32 xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">
         <uax:Int32>0</uax:Int32>
       </uax:ListOfInt32>
     </Value>
@@ -601,7 +549,7 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=112</Reference>
     </References>
     <Value>
-      <uax:String>http://opcfoundation.org/UA/DigitalProductPassport/</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">http://opcfoundation.org/UA/DigitalProductPassport/</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=116" BrowseName="IsNamespaceSubset" ParentNodeId="ns=1;i=112" DataType="i=1">
@@ -610,7 +558,7 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=112</Reference>
     </References>
     <Value>
-      <uax:Boolean>false</uax:Boolean>
+      <uax:Boolean xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">false</uax:Boolean>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=118" BrowseName="StaticNumericNodeIdRange" ParentNodeId="ns=1;i=112" DataType="i=291" ValueRank="1" ArrayDimensions="0">
@@ -625,16 +573,15 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=112</Reference>
     </References>
     <Value>
-      <uax:DateTime>2026-07-06T00:00:00Z</uax:DateTime>
+      <uax:DateTime xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">2026-11-01T00:00:00Z</uax:DateTime>
     </Value>
   </UAVariable>
-  <UAVariable NodeId="ns=1;i=126" BrowseName="ModelVersion" ParentNodeId="ns=1;i=112" DataType="i=24263">
+  <UAVariable NodeId="ns=1;s=NamespaceMetadata.ModelVersion" BrowseName="ModelVersion" ParentNodeId="ns=1;i=112" DataType="i=12">
     <References>
       <Reference ReferenceType="i=40">i=68</Reference>
-      <Reference ReferenceType="i=46" IsForward="false">ns=1;i=112</Reference>
     </References>
     <Value>
-      <uax:String>1.0.0</uax:String>
+      <uax:String xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd">1.0.0</uax:String>
     </Value>
   </UAVariable>
 </UANodeSet>
