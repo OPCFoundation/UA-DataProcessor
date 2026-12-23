@@ -84,6 +84,16 @@ namespace Opc.Ua.Data.Processor
             }
         }
 
+        private HttpResponseMessage SendTraceQuery(DynamicsQuery queryRequest)
+        {
+            using HttpRequestMessage request = new(HttpMethod.Post, _instanceEndpoint + "/api/environments/" + _environmentId + "/traces/Query")
+            {
+                Content = new StringContent(JsonConvert.SerializeObject(queryRequest), Encoding.UTF8, "application/json")
+            };
+
+            return _client.Send(request);
+        }
+
         public Dictionary<string, object> RunQuery(string query, bool multiRow = false)
         {
             Dictionary<string, object> results = new();
@@ -103,20 +113,7 @@ namespace Opc.Ua.Data.Processor
             {
                 try
                 {
-                    string url = _instanceEndpoint + "/api/environments/" + _environmentId + "/traces/Query";
-                    HttpResponseMessage response = _client.Send(
-                        new HttpRequestMessage(
-                            HttpMethod.Post,
-                            url
-                            )
-                        {
-                            Content = new StringContent(
-                                    JsonConvert.SerializeObject(query),
-                                    Encoding.UTF8,
-                                    "application/json"
-                            )
-                        }
-                    );
+                    HttpResponseMessage response = SendTraceQuery(queryRequest);
 
                     if ((response.StatusCode == HttpStatusCode.Unauthorized) || (response.StatusCode == HttpStatusCode.Forbidden))
                     {
@@ -126,18 +123,7 @@ namespace Opc.Ua.Data.Processor
                         Authorize().GetAwaiter().GetResult();
 
                         // re-try our data request, using the updated bearer token
-                        response = _client.Send(
-                            new HttpRequestMessage(
-                                HttpMethod.Post,
-                                _instanceEndpoint + "/api/environment/" + _environmentId + "/traces/Query")
-                            {
-                                Content = new StringContent(
-                                        JsonConvert.SerializeObject(query),
-                                        Encoding.UTF8,
-                                        "application/json"
-                                )
-                            }
-                        );
+                        response = SendTraceQuery(queryRequest);
                     }
 
                     if (response.StatusCode != HttpStatusCode.OK)

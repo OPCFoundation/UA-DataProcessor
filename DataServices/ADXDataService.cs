@@ -71,34 +71,24 @@ namespace Opc.Ua.Data.Processor
                     {
                         while (reader.Read())
                         {
+                            if (multiRow)
+                            {
+                                // one entry per row: the first column is the name, the second one its value
+                                if (!reader.IsDBNull(0) && !reader.IsDBNull(1))
+                                {
+                                    values[reader.GetValue(0).ToString()] = reader.GetValue(1);
+                                }
+
+                                continue;
+                            }
+
                             for (int i = 0; i < reader.FieldCount; i++)
                             {
                                 try
                                 {
                                     if (reader.GetValue(i) != null)
                                     {
-                                        if (!multiRow)
-                                        {
-                                            if (values.ContainsKey(reader.GetName(i)))
-                                            {
-                                                values[reader.GetName(i)] = reader.GetValue(i);
-                                            }
-                                            else
-                                            {
-                                                values.TryAdd(reader.GetName(i), reader.GetValue(i));
-                                            }
-                                        }
-                                        else
-                                        {
-                                            if (values.ContainsKey(reader.GetValue(i).ToString()))
-                                            {
-                                                values[reader.GetValue(i).ToString()] = reader.GetValue(i);
-                                            }
-                                            else
-                                            {
-                                                values.TryAdd(reader.GetValue(i).ToString(), reader.GetValue(i));
-                                            }
-                                        }
+                                        values[reader.GetName(i)] = reader.GetValue(i);
                                     }
                                 }
                                 catch (Exception ex)

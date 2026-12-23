@@ -7,6 +7,12 @@ namespace Opc.Ua.Data.Processor
 {
     public class WattTimeClient
     {
+        // shared for the lifetime of the process: creating a client per call leaks its handler and pooled connections
+        private static readonly HttpClient _webClient = new HttpClient(new SocketsHttpHandler()
+        {
+            PooledConnectionLifetime = TimeSpan.FromMinutes(15) // pick up DNS changes
+        });
+
         public static async Task<CarbonIntensityQueryResult> GetCarbonIntensity(string latitude, string longitude)
         {
             CarbonIntensityQueryResult intensity = new()
@@ -22,27 +28,20 @@ namespace Opc.Ua.Data.Processor
                 try
                 {
                     // read current carbon intensity from the WattTime service at https://api2.watttime.org/v2
-                    HttpClient webClient = new HttpClient();
 
                     // login
                     string watttimePassword = Environment.GetEnvironmentVariable("WATTTIME_PASSWORD");
-                    webClient.DefaultRequestHeaders.Add("Authorization", "Basic " + Convert.ToBase64String(Encoding.UTF8.GetBytes(watttimeUser + ":" + watttimePassword)));
-
-                    HttpResponseMessage response = await webClient.SendAsync(new HttpRequestMessage(HttpMethod.Get, "https://api.watttime.org/login")).ConfigureAwait(false);
-                    string token = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                    string token = await GetStringAsync("https://api.watttime.org/login", "Basic " + Convert.ToBase64String(Encoding.UTF8.GetBytes(watttimeUser + ":" + watttimePassword))).ConfigureAwait(false);
                     token = token.TrimStart("{\"token\":\"").TrimEnd("\"}");
 
                     // now use bearer token returned previously
-                    webClient.DefaultRequestHeaders.Remove("Authorization");
-                    webClient.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
+                    string authorization = "Bearer " + token;
 
                     // determine grid region
-                    response = await webClient.SendAsync(new HttpRequestMessage(HttpMethod.Get, "https://api.watttime.org/v3/region-from-loc?latitude=" + latitude + "&longitude=" + longitude + "&signal_type=co2_moer")).ConfigureAwait(false);
-                    RegionQueryResult regionResult = JsonConvert.DeserializeObject<RegionQueryResult>(await response.Content.ReadAsStringAsync().ConfigureAwait(false));
+                    RegionQueryResult regionResult = JsonConvert.DeserializeObject<RegionQueryResult>(await GetStringAsync("https://api.watttime.org/v3/region-from-loc?latitude=" + latitude + "&longitude=" + longitude + "&signal_type=co2_moer", authorization).ConfigureAwait(false));
 
                     // get the carbon intensity
-                    response = await webClient.SendAsync(new HttpRequestMessage(HttpMethod.Get, "https://api.watttime.org/v3/forecast?region=" + regionResult.region + "&signal_type=co2_moer&horizon_hours=0")).ConfigureAwait(false);
-                    string content = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                    string content = await GetStringAsync("https://api.watttime.org/v3/forecast?region=" + regionResult.region + "&signal_type=co2_moer&horizon_hours=0", authorization).ConfigureAwait(false);
                     WattTimeQueryResult result = JsonConvert.DeserializeObject<WattTimeQueryResult>(content);
 
                     // convert from lbs/MWh to g/KWh
@@ -63,6 +62,15 @@ namespace Opc.Ua.Data.Processor
             }
 
             return intensity;
+        }
+
+        private static async Task<string> GetStringAsync(string url, string authorization)
+        {
+            using HttpRequestMessage request = new(HttpMethod.Get, url);
+            request.Headers.Add("Authorization", authorization);
+
+            using HttpResponseMessage response = await _webClient.SendAsync(request).ConfigureAwait(false);
+            return await response.Content.ReadAsStringAsync().ConfigureAwait(false);
         }
     }
 }
